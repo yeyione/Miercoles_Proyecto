@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrones de Diseño | 8vo Semestre</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark sticky-top">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-diagram-3 me-2"></i>
+                Patrones de Diseño
+            </span>
+            <span class="badge">Jennifer Estrada - Universidad Cesun</span>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="bi bi-cpu me-2"></i>
+                Patrones de Diseño
+            </h1>
+            <p class="lead mb-4">
+                Implementación de patrones creacionales: Builder, Abstract Factory,
+                Factory Method y Prototype
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <span class="badge px-3 py-2">🏗️ Builder</span>
+                <span class="badge px-3 py-2">🏭 Abstract Factory</span>
+                <span class="badge px-3 py-2">⚙️ Factory Method</span>
+                <span class="badge px-3 py-2">📋 Prototype</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <!-- Builder Section -->
+        <section class="pattern-section mb-5" id="builder">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-header">
+                        <h2><i class="bi bi-house-gear me-2"></i>Builder</h2>
+                        <p class="text-muted">Permite construir objetos complejos paso a paso. Separa la construcción de
+                            un objeto de su representación.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="pattern-card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-pc-display me-2"></i>
+                            <h5 class="mb-0"> PC Gamer</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="formPcGamer">
+                                <div class="mb-3">
+                                    <label class="form-label">Procesador</label>
+                                    <select class="form-select">
+                                        <option>Intel Core i9-13900K</option>
+                                        <option>AMD Ryzen 9 7950X</option>
+                                        <option>Intel Core i7-13700K</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">RAM</label>
+                                    <select class="form-select">
+                                        <option>32GB DDR5</option>
+                                        <option>64GB DDR5</option>
+                                        <option>16GB DDR4</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tarjeta Gráfica</label>
+                                    <select class="form-select">
+                                        <option>NVIDIA RTX 4090</option>
+                                        <option>NVIDIA RTX 4080</option>
+                                        <option>AMD RX 7900 XTX</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-primary w-100" onclick="ejecutarBuilder('gamer')">
+                                    <i class="bi bi-hammer me-2"></i>Construir PC Gamer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="pattern-card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-laptop me-2"></i>
+                            <h5 class="mb-0">PC Oficina</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="formPcOficina">
+                                <div class="mb-3">
+                                    <label class="form-label">Procesador</label>
+                                    <select class="form-select">
+                                        <option>Intel Core i5-13400</option>
+                                        <option>AMD Ryzen 5 7600</option>
+                                        <option>Intel Core i3-13100</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">RAM</label>
+                                    <select class="form-select">
+                                        <option>16GB DDR4</option>
+                                        <option>8GB DDR4</option>
+                                        <option>32GB DDR4</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Almacenamiento</label>
+                                    <select class="form-select">
+                                        <option>512GB SSD</option>
+                                        <option>1TB SSD</option>
+                                        <option>256GB SSD</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-primary w-100"
+                                    onclick="ejecutarBuilder('oficina')">
+                                    <i class="bi bi-hammer me-2"></i>Construir PC Oficina
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="result-card" id="result-builder">
+                        <div class="d-flex align-items-center">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Abstract Factory Section -->
+        <section class="pattern-section mb-5" id="abstract-factory">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-header">
+                        <h2><i class="bi bi-diagram-2 me-2"></i>Abstract Factory</h2>
+                        <p class="text-muted">Proporciona una interfaz para crear familias de objetos relacionados.
+                            Temas elegantes y profesionales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="theme-card" data-theme="corporate" onclick="cambiarTema('corporate')">
+                        <div class="theme-header" style="background: linear-gradient(135deg, #2c3e50, #3498db);">
+                            <i class="bi bi-briefcase fs-2"></i>
+                        </div>
+                        <div class="theme-body">
+                            <h5>Corporate</h5>
+                            <p class="small">Estilo profesional con azules corporativos</p>
+                            <button class="btn btn-outline-primary w-100">Aplicar Tema</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="theme-card" data-theme="midnight" onclick="cambiarTema('midnight')">
+                        <div class="theme-header" style="background: linear-gradient(135deg, #2c3e50, #34495e);">
+                            <i class="bi bi-moon fs-2"></i>
+                        </div>
+                        <div class="theme-body">
+                            <h5>Midnight</h5>
+                            <p class="small">Elegante modo oscuro con acentos plateados</p>
+                            <button class="btn btn-outline-primary w-100">Aplicar Tema</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Formulario elegante -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="theme-form-container" id="theme-form-container">
+                            <div class="form-header">
+                                <h5 class="mb-0"><i class="bi bi-palette me-2"></i>Formulario de Registro - <span
+                                        id="current-theme-name">Corporate</span></h5>
+                            </div>
+                            <div class="form-body" id="theme-form-body">
+                                <form id="dynamic-form">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Nombre completo</label>
+                                            <input type="text" class="form-control" placeholder="Ej. Juan Pérez"
+                                                value="Juan Pérez">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Correo electrónico</label>
+                                            <input type="email" class="form-control" placeholder="ejemplo@correo.com"
+                                                value="juan@example.com">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Teléfono</label>
+                                            <input type="tel" class="form-control" placeholder="+52 123 456 7890"
+                                                value="+52 555 123 4567">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">País</label>
+                                            <select class="form-select">
+                                                <option selected>México</option>
+                                                <option>Colombia</option>
+                                                <option>Argentina</option>
+                                                <option>España</option>
+                                                <option>Chile</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label">Dirección</label>
+                                            <textarea class="form-control"
+                                                rows="2">Av. Principal #123, Ciudad</textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="button" class="btn w-100" id="form-submit-btn">Enviar
+                                                Registro</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="result-card" id="result-abstract-factory">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                <span>Haz clic en algún tema para cambiar el estilo del formulario</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- Factory Method Section -->
+        <section class="pattern-section mb-5" id="factory-method">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-header">
+                        <h2><i class="bi bi-gear-wide-connected me-2"></i>Factory Method</h2>
+                        <p class="text-muted">Define una interfaz para crear objetos. Las alertas aparecerán flotando en
+                            la pantalla.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="pattern-card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-chat-dots me-2"></i>
+                            <h5 class="mb-0">Crear Toast</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="toast-preview mb-3">
+                                <i class="bi bi-bell fs-1"></i>
+                            </div>
+                            <select class="form-select mb-3" id="toastType">
+                                <option value="success">Toast de Éxito</option>
+                                <option value="error">Toast de Error</option>
+                                <option value="warning">Toast de Advertencia</option>
+                                <option value="info">Toast de Información</option>
+                            </select>
+                            <button class="btn btn-primary w-100" onclick="crearToast()">
+                                <i class="bi bi-bell-fill me-2"></i>Mostrar Toast
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="pattern-card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            <h5 class="mb-0">Crear Alert</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert-preview mb-3">
+                                <i class="bi bi-exclamation-circle fs-1"></i>
+                            </div>
+                            <select class="form-select mb-3" id="alertType">
+                                <option value="success">Alert de Éxito</option>
+                                <option value="danger">Alert de Peligro</option>
+                                <option value="warning">Alert de Advertencia</option>
+                                <option value="info">Alert de Información</option>
+                            </select>
+                            <button class="btn btn-primary w-100" onclick="crearAlert()">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>Mostrar Alert
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenedor para Toasts -->
+            <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+            <!-- Modal para Alertas elegantes -->
+            <div class="modal fade" id="alertModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" id="alert-modal-content">
+                        <div class="modal-header" id="alert-modal-header">
+                            <h5 class="modal-title" id="alert-modal-title">
+                                <i class="bi me-2" id="alert-icon"></i>
+                                <span id="alert-title"></span>
+                            </h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" id="alert-modal-body">
+                            <p id="alert-message"></p>
+                        </div>
+                        <div class="modal-footer" id="alert-modal-footer">
+                            <button type="button" class="btn" id="alert-confirm-btn"
+                                data-bs-dismiss="modal">Entendido</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultado del Factory Method (ahora más pequeño) -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="result-card" id="result-factory-method">
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Prototype Section -->
+        <section class="pattern-section mb-5" id="prototype">
+            <div class="row">
+                <div class="col-12">
+                    <div class="section-header">
+                        <h2><i class="bi bi-files me-2"></i>Prototype</h2>
+                        <p class="text-muted">Permite crear nuevos objetos clonando una instancia existente (prototipo).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="pattern-card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-file-text me-2"></i>
+                            <h5 class="mb-0">Documento Original</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="document-info mb-3">
+                                <p class="mb-2"><strong>Título:</strong> Reporte Base</p>
+                                <p class="mb-2"><strong>Autor:</strong> Admin</p>
+                                <p class="mb-2"><strong>Fecha:</strong> 2024-01-01</p>
+                                <p class="mb-0"><strong>Contenido:</strong> Este es un reporte estándar</p>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="ejecutarPrototype('reporte')">
+                                <i class="bi bi-copy me-2"></i>Clonar Objeto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="pattern-card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-receipt me-2"></i>
+                            <h5 class="mb-0">Factura Original</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="document-info mb-3">
+                                <p class="mb-2"><strong>Título:</strong> Factura Plantilla</p>
+                                <p class="mb-2"><strong>Autor:</strong> Sistema</p>
+                                <p class="mb-2"><strong>Fecha:</strong> 2024-01-01</p>
+                                <p class="mb-0"><strong>Contenido:</strong> Factura #XXX - Cliente: XXX - Total: $XXX
+                                </p>
+                            </div>
+                            <button class="btn btn-primary w-100" onclick="ejecutarPrototype('factura')">
+                                <i class="bi bi-copy me-2"></i>Clonar Objeto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="result-card" id="result-prototype">
+
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/patrones/builder.js"></script>
+    <script src="js/patrones/abstract-factory.js"></script>
+    <script src="js/patrones/factory-method.js"></script>
+    <script src="js/patrones/prototype.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
